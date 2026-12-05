@@ -50,14 +50,18 @@ one swatch restates the title and costs space.
   segment to "solve" it - that crops the first/last characters and is worse than no
   label. Text never overflows or is clipped by its own mark.
 - Bars -> value at the tip. Columns -> value on the cap. Lines -> value at the end.
+- **A bar's end label is one number.** It shows a count, an amount or a percentage read
+  off the data. A second number competes with the first: put it in the tooltip or the
+  table view. Names, status words and notes go in the row label, the legend or the
+  tooltip.
 - Y-axis ticks: round to clean numbers, in full under 10,000 (0 / 1,000 / 2,000) and
   compact on an axis that reaches it (0 / 10K / 20K), one style per axis; along a
   horizontal axis, in full under a million where the labels fit side by side. They
   carry the values you didn't directly label, so keep them unless every value is labeled.
 - **Text never wears the data color.** Marks - bars, lines, dots, area fills - carry
   the series color; labels, values, legends, and axis text use **text tokens**
-  (primary / secondary / muted). A light categorical hue (yellow, aqua) is illegible
-  as text on the surface. Identity comes from the colored mark *beside* the text - a
+  (`palette.md` lists them). A light categorical hue (orange, aqua, yellow, magenta) is
+  illegible as text on the surface. Identity comes from the colored mark *beside* the text - a
   dot, a short line-key, a swatch - never from coloring the text itself. A label set
   *inside* a colored fill (a stacked segment, a map tile) is the one exception: white or
   near-black, the same two in both modes, by the fill's luminance. `palette.md` says which its

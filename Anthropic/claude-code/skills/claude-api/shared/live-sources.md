@@ -1,6 +1,6 @@
 # Live Documentation Sources
 
-This file lists the URLs of the current docs on platform.claude.com and of the SDK repositories, with what to look for on each.
+This file lists the URLs of the current docs on platform.claude.com and of the SDK repositories.
 
 ## How to fetch
 
@@ -37,7 +37,7 @@ This file lists the URLs of the current docs on platform.claude.com and of the S
 | Streaming | `https://platform.claude.com/docs/en/build-with-claude/streaming.md` | "Extract streaming event types, SDK examples, and best practices" |
 | Prompt Caching | `https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md` | "Extract cache_control usage, cache durations, pre-warming and what it rejects, what invalidates the cache, concurrent-request timing, pricing benefits, and implementation examples" |
 | Cache Diagnostics | `https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics.md` | "Extract how to find out why a request missed the prompt cache, and any beta header it needs" |
-| Preserved Thinking | `https://platform.claude.com/docs/en/build-with-claude/preserved-thinking.md` | "Extract which edits to earlier turns are checked, on which models and accounts, and what an invalid edit costs" |
+| Preserved Thinking | `https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks.md` | "Extract which edits to earlier turns are checked, on which models, what a failed check does on each, and how to handle both outcomes" |
 | Fast Mode | `https://platform.claude.com/docs/en/build-with-claude/fast-mode.md` | "Extract supported models and which need a beta header, platform availability, access, pricing and which tokens it applies to, what it can't be combined with, rate limits, what fast mode speeds up (output tokens per second versus time to first token), caching interaction, and the fallback pattern" |
 | Task Budgets | `https://platform.claude.com/docs/en/build-with-claude/task-budgets.md` | "Extract what a task budget counts, how the model sees and paces to it, supported models and beta header, and what happens when it runs out" |
 | Mid-conversation System Messages | `https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages.md` | "Extract how to append a system message mid-conversation, which models accept it, turn-scoped messages and their beta header, and the effect on the prompt cache" |
@@ -55,13 +55,14 @@ This file lists the URLs of the current docs on platform.claude.com and of the S
 | --- | --- | --- |
 | Create a Message | `https://platform.claude.com/docs/en/api/messages/create.md` | "Extract the response fields, the usage object including cache and thinking token counts, stop reasons, and the streaming event types" |
 | Batch Processing | `https://platform.claude.com/docs/en/build-with-claude/batch-processing.md` | "Extract batch API endpoints, request format, and polling for results" |
-| Files API | `https://platform.claude.com/docs/en/build-with-claude/files.md` | "Extract file upload, download, referencing in messages, supported types, and the migration steps from files-api-2025-04-14" |
+| Files API | `https://platform.claude.com/docs/en/build-with-claude/files.md` | "Extract file upload, download, expiration (expires_in_seconds), referencing in messages, supported types, and the migration steps from files-api-2025-04-14" |
 | Token Counting | `https://platform.claude.com/docs/en/build-with-claude/token-counting.md` | "Extract token counting API usage and examples" |
 | Rate Limits | `https://platform.claude.com/docs/en/api/rate-limits.md` | "Extract current rate limits by tier and model" |
 | Usage and Cost Analytics API | `https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api.md` | "Extract the usage and cost endpoints, the beta header, credentials for each organization type and platform, dimensions and filters, date-range and time-bucket limits, data freshness, and the migration table from the legacy reports" |
 | API versions | `https://platform.claude.com/docs/en/api/versioning.md` | "Extract each version's migration guide URL" |
-| Errors | `https://platform.claude.com/docs/en/api/errors.md` | "Extract HTTP error codes, meanings, and retry guidance" |
+| Errors | `https://platform.claude.com/docs/en/api/errors.md` | "Extract HTTP status codes, error types, error codes, and retry guidance" |
 | Amazon Bedrock | `https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock.md` | "Extract the AnthropicBedrockMantle client per language, `anthropic.`-prefixed model IDs, auth paths, feature availability, and regions" |
+| Amazon Bedrock (`bedrock-runtime`) | `https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy.md` | "Extract the AnthropicBedrock client per language, the model IDs, the global and regional endpoints, and the features not supported" |
 | Claude Platform on AWS | `https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws.md` | "Extract the AnthropicAWS client per language, SigV4 auth, credential precedence, short-term API keys, workspace_id, and region requirements" |
 | Claude Platform on AWS - IAM actions | `https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions.md` | "Extract the IAM action names, resource ARNs, and policy examples required for each API capability" |
 | Claude Models on Google Cloud (Anthropic managed) | `https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed.md` | "Extract the AnthropicGoogleCloud client per language, credentials, settings, and unsupported features" |
@@ -149,7 +150,7 @@ Use these when a managed-agents binding, behavior, or wire-level detail isn't co
 
 ### Anthropic CLI
 
-The `ant` CLI provides terminal access to the Claude API. Every API resource is exposed as a subcommand. It is the recommended way to keep agents, environments, skills, memory stores, vaults and deployments as version-controlled files (`ant apply` - see `shared/anthropic-cli.md`), and also exposes sessions and every other API resource for scripting and interactive inspection.
+The `ant` CLI exposes every API resource as a subcommand. It is the recommended way to keep agents, environments, skills, memory stores, vaults and deployments as version-controlled files (`ant apply` - see `shared/anthropic-cli.md`).
 
 | Topic | URL | What to look for |
 | --- | --- | --- |
@@ -158,6 +159,7 @@ The `ant` CLI provides terminal access to the Claude API. Every API resource is 
 | `ant beta:sessions connect` | `https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect.md` | "Extract the interactive session viewer: keybindings, tool-call allow/deny prompt, `--web` local viewer and its URL/lifetime rules" |
 | Authentication overview | `https://platform.claude.com/docs/en/manage-claude/authentication.md` | "Extract the credential options (API keys, interactive OAuth login, Workload Identity Federation) and when to use each" |
 | WIF reference | `https://platform.claude.com/docs/en/manage-claude/wif-reference.md` | "Extract credential precedence order, the profile configuration file schema, and the configuration directory layout" |
+| Terraform | `https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform.md` | "Extract installation, authentication, the credentials each kind of resource needs, how each resource behaves under Terraform, and importing existing resources, or the links to the pages that cover them" |
 
 ---
 

@@ -5,7 +5,7 @@
 ## Installation
 
 ```bash
-composer require "anthropic-ai/sdk"
+composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
 ```
 
 ## Client Initialization
@@ -17,6 +17,8 @@ use Anthropic\Client;
 $client = new Client();
 ```
 
+Timeouts, retries, raw responses and headers, list paging: `php/claude-api/client-options.md`.
+
 ### Amazon Bedrock
 
 ```php
@@ -26,7 +28,7 @@ use Anthropic\Bedrock\MantleClient;
 $client = new MantleClient(awsRegion: 'us-east-1');
 ```
 
-Model IDs on Bedrock take an `anthropic.` prefix - e.g. `model: 'anthropic.claude-opus-5-5'`.
+Model IDs on Bedrock take an `anthropic.` prefix - e.g. `model: 'anthropic.claude-opus-5-5'`. Claude Fable 5.2 and Claude Mythos 5.2 aren't on this client (SKILL.md -> Amazon Bedrock).
 
 For a model older than Claude 4.7, pin `anthropic-ai/sdk` to 0.x (`composer require "anthropic-ai/sdk:^0.61"`): 1.0.0 and later send API version `2026-10-21`, which Bedrock accepts only for Claude 4.7 and later (SKILL.md -> Amazon Bedrock).
 
@@ -35,9 +37,9 @@ For a model older than Claude 4.7, pin `anthropic-ai/sdk` to 0.x (`composer requ
 ```php
 use Anthropic\Vertex;
 
-// Constructor is private. Parameter is `location`, not `region`.
+// Needs `composer require google/auth`. Constructor is private.
 $client = Vertex\Client::fromEnvironment(
-    location: 'us-east5',
+    region: 'global',
     projectId: 'my-project-id',
 );
 ```
@@ -166,12 +168,12 @@ if ($message->stopReason === 'refusal' && $message->stopDetails !== null) {
 
 ## Error Type
 
-`APIStatusException` exposes a `->type` property for programmatic error classification:
+`APIStatusException` exposes `getType()` (1.5.0+) for programmatic error classification:
 
 ```php
 try {
     $client->messages->create(...);
 } catch (\Anthropic\Core\Exceptions\APIStatusException $e) {
-    echo $e->type?->value;  // "rate_limit_error", "overloaded_error", etc.
+    echo $e->getType();  // "rate_limit_error", "overloaded_error", etc.
 }
 ```
